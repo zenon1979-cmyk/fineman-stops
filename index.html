@@ -1,0 +1,351 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* 정류장 카드: 사진이 칸을 꽉 채우기(누르면 나오는 큰 사진은 전체가 보임) */
+.ncard .ph{aspect-ratio:auto!important;height:100%!important;min-height:220px}
+.ncard .ph img{object-fit:cover!important}
+.ph img{object-fit:cover!important}
+.stop .ph{aspect-ratio:auto!important;height:100%!important;min-height:180px}
+@media(max-width:600px){.stop .ph{aspect-ratio:4/3!important;height:auto!important;min-height:0}}
+@media(max-width:600px){.ncard .ph{aspect-ratio:4/3!important;height:auto!important;min-height:0}}
+/* 등록 신청 버튼: 카드 오른쪽 아래 */
+.ncard .info,.stop .info{display:flex;flex-direction:column}
+.apbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:auto;padding-top:12px}
+.apbtn{background:#8e1b2c;color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;border-radius:9px;padding:9px 14px}
+.apbtn:hover{filter:brightness(1.08)}
+</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.hrow{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}.hmain{flex:1;min-width:0}.hlogo{flex:none;width:clamp(150px,16vw,220px);background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.hlogo img{display:block}@media(max-width:700px){.hrow{flex-direction:column;align-items:flex-start;gap:14px}.hlogo{width:130px!important;height:auto!important;padding:10px 12px;border-radius:14px}}</style>
+<style>.hrow{align-items:center}.hlogo{width:auto!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.hlogo img{height:100%;width:auto;max-width:none}@media(max-width:700px){.hlogo{width:130px!important;height:auto!important}.hlogo img{width:100%;height:auto}}</style>
+<script>(()=>{const fit=()=>{const m=document.querySelector(".hmain"),l=document.querySelector(".hlogo");if(!m||!l)return;if(innerWidth<=700){l.style.height="";l.style.width="";return}l.style.height=m.offsetHeight+"px"};addEventListener("load",fit);addEventListener("resize",fit);document.addEventListener("DOMContentLoaded",fit);setTimeout(fit,300)})();</script>
+</head><body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파인만 셔틀 정류장 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친절한 학원 안내문 — 어머님이 휴대폰으로 한 손에 보는 정류장 안내
+   IDEA: 버스 노선도(정류장이 한 줄로 이어진 노선 띠)
+   PICTURE: 실제 위도·경도로 찍은 정류장 점 지도, 호차별 색
+   COLOUR and TYPE: 학원 로고의 짙은 와인색 + 흰 바탕 + 스쿨버스 노랑 강조 / Gothic A1
+   LAYOUT: 제목·검색 → 점 지도 → 호차 칩 → 호차별 노선 띠(사진 카드) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1416,#f3ecec);--mute:light-dark(#6d6064,#b3a6aa);--wine:#8e1b2c;--wine2:light-dark(#f7e9eb,#2a1a1d);--line:light-dark(#e6dcde,#3a2c30);--bus:#ffc21a;--card:light-dark(#fff,#1d171a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard","Gothic A1",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+header.band{background:var(--wine);color:#fff;padding-bottom:22px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 6px;text-wrap:balance;font-weight:800}
+header p{margin:0 0 16px;opacity:.9}
+.search{display:flex;gap:8px;max-width:640px}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:0;min-height:48px;color:#1d1416;background:#fff}
+.search input:focus{outline:3px solid var(--bus)}
+.wrap{max-width:1240px;margin:0 auto}
+.mapbox{background:var(--wine2);border-radius:18px;padding:12px;margin-top:-4px}
+.fig{--water:light-dark(#cfe6f3,#16303d);--land:light-dark(#fbf8f4,#221b1d);--dline:light-dark(#e3d9d3,#3a2e31);--gline:light-dark(#b9a8a3,#6b5a5e);--lbl:light-dark(#8a7b76,#9c8d91)}
+.fig>svg{background:var(--land);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:12px;touch-action:none;cursor:grab}
+.fig>svg.drag{cursor:grabbing}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 22px/1 inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.acad{margin:8px 4px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.acad b{color:var(--wine)}.acad a{font-size:13px;font-weight:700;color:var(--wine)}
+.maplinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.maplinks a{font-size:13px;font-weight:700;text-decoration:none;border-radius:8px;padding:5px 10px;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.fig{position:relative;height:clamp(300px,48vw,460px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);padding:8px 4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+.chip{flex:none;font:inherit;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--bus);outline-offset:2px}
+.car{margin:26px 0 8px}
+.car h2{font-size:24px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.car h2 b{background:var(--c);color:#fff;border-radius:10px;padding:2px 10px;font-size:20px}
+.car .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+ol.route{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+ol.route:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--c)}
+.stop{position:relative;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+.stop:before{z-index:1;content:attr(data-n);position:absolute;left:-26px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--c);font-size:11px;font-weight:800;display:grid;place-items:center;line-height:1}
+.stop.hit{box-shadow:0 0 0 3px var(--bus)}
+.ph{background:var(--wine2);border:0;padding:0;cursor:zoom-in;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:13px 0 0 13px}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.none{cursor:default;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.info{padding:10px 14px}
+.info h3{margin:0;font-size:17px;line-height:1.3}
+.addr{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tag{display:inline-block;background:var(--bus);color:#1d1416;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.t .rn{display:block;color:#e03131;font-weight:700;font-size:12px;text-align:right}
+.t{font-size:13px;border-radius:8px;padding:3px 8px;background:var(--wine2);white-space:nowrap}
+.t.out{background:light-dark(#eef1f6,#1e2430)}
+.t b{font-weight:800}
+.empty{padding:30px 0;color:var(--mute)}
+.note{color:var(--mute);font-size:13px}
+dialog{border:0;padding:0;border-radius:14px;max-width:min(94vw,900px);background:#000}
+dialog img{display:block;max-width:100%;max-height:80vh}
+dialog p{margin:0;padding:10px 14px;color:#fff;background:#111}
+dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;font-size:22px;background:#fff;color:#1d1416;cursor:pointer;z-index:2}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.search button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:0 20px;min-height:48px;background:var(--bus);color:#1d1416;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-width:640px}
+.quick button{font:inherit;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sec{font-size:22px;margin:28px 0 4px}
+#near{margin-bottom:8px}
+#near h2{font-size:22px;margin:0 0 4px;line-height:1.3}
+#near h2 em{font-style:normal;color:var(--wine)}
+.nst{color:var(--mute);font-size:14px;margin:0 0 14px}
+.nst button{font:inherit;font-weight:700;color:var(--wine);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);overflow:hidden}
+.ncard .ph{border-radius:0;aspect-ratio:3/4;height:100%}
+.dist{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--wine);border-radius:999px;padding:2px 10px;margin:0 0 6px}
+.ncard .t{background:var(--wine2)}
+.ncard .t i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.dotlg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:-6px 0 12px}.dotlg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.far{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--mute);margin:0 0 14px}
+.warn{background:light-dark(#fff6d6,#2e2612);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+@media(max-width:600px){.ncard{grid-template-columns:minmax(0,1fr)}.ncard .ph{aspect-ratio:4/3;height:auto}}
+@media(max-width:600px){.stop{grid-template-columns:minmax(0,1fr)}.ph{aspect-ratio:4/3;border-radius:13px 13px 0 0}}
+@media(prefers-reduced-motion:no-preference){.stop{transition:box-shadow .3s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hrow">
+<div class="hlogo"><img src="logo_big.png" alt="파인만학원"></div>
+<div class="hmain">
+<h1>압구정 파인만 셔틀 정류장 안내</h1>
+<p>집 주소(도로명)나 아파트 이름을 넣으면 1km 안의 셔틀 정류장을 가까운 순서로 보여 드려요.</p>
+<form class="search" id="f"><input id="q" type="search" placeholder="예) 잠원로14길 42, 한양아파트, 옥수동, 압구정역" aria-label="주소 또는 아파트 이름" autocomplete="off"><button type="submit">검색</button></form>
+<div class="quick"><button type="button" id="gomap">지도에서 집 위치 누르기</button><button type="button" id="goroutes">모든 호차 노선 보기</button></div>
+</div>
+</div></header>
+<main class="band" style="padding-top:18px"><div class="wrap">
+<section id="near" hidden aria-live="polite"><h2 id="nh"></h2><p class="nst" id="nst"></p><p class="dotlg"><span><i style="background:#1c7ed6"></i>등원</span><span><i style="background:#e8590c"></i>하원</span><span><i style="background:#868e96"></i>쪽차(-1호)</span></p><div id="nlist"></div></section>
+<h2 class="sec" id="maph">지도</h2><p class="note" style="margin:0 0 10px">지도의 빈 곳을 누르면 그 자리에서 1km 안의 정류장을 찾아요. 색깔 점을 누르면 그 정류장으로 이동해요.</p>
+<div class="mapbox"><div class="fig"><svg id="map" role="img" aria-label="정류장 위치 지도"></svg><div class="zoom"><button type="button" id="zin" aria-label="크게">+</button><button type="button" id="zout" aria-label="작게">−</button><button type="button" id="zfit" aria-label="전체 보기" style="font-size:13px">전체</button></div></div><div class="legend" id="lg"></div><p class="note" style="margin:6px 4px 0">○ 지하철역 — 역 위치 © OpenStreetMap 기여자</p><p class="acad"><img src="logo.png" alt="" style="height:18px;width:auto"><b>파인만 중등관</b> 서울 강남구 언주로167길 37 용문빌딩 <a href="https://map.kakao.com/link/map/%ED%8C%8C%EC%9D%B8%EB%A7%8C%20%EC%A4%91%EB%93%B1%EA%B4%80,37.526462,127.030065" target="_blank" rel="noopener">카카오맵</a> <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%96%B8%EC%A3%BC%EB%A1%9C167%EA%B8%B8%2037" target="_blank" rel="noopener">네이버 지도</a></p><p class="acad"><img src="logo.png" alt="" style="height:18px;width:auto"><b>파인만 영재고센터</b> 서울 서초구 반포대로 304 4층 401호 <a href="https://map.kakao.com/link/map/%ED%8C%8C%EC%9D%B8%EB%A7%8C%20%EC%98%81%EC%9E%AC%EA%B3%A0%EC%84%BC%ED%84%B0,37.506135,127.001" target="_blank" rel="noopener">카카오맵</a> <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8C%80%EB%A1%9C%20304" target="_blank" rel="noopener">네이버 지도</a></p><p class="acad"><img src="logo.png" alt="" style="height:18px;width:auto"><b>반포파인만</b> 서울 서초구 서초중앙로31길 14-13 2층 <a href="https://map.kakao.com/link/map/%EB%B0%98%ED%8F%AC%ED%8C%8C%EC%9D%B8%EB%A7%8C,37.500695,127.010431" target="_blank" rel="noopener">카카오맵</a> <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C31%EA%B8%B8%2014-13" target="_blank" rel="noopener">네이버 지도</a></p><p class="acad"><img src="logo.png" alt="" style="height:18px;width:auto"><b>압구정파인만 이촌특별관</b> 서울 용산구 이촌로 280 4층 1호 <a href="https://map.kakao.com/link/map/%EC%95%95%EA%B5%AC%EC%A0%95%ED%8C%8C%EC%9D%B8%EB%A7%8C%20%EC%9D%B4%EC%B4%8C%ED%8A%B9%EB%B3%84%EA%B4%80,37.51844,126.97786" target="_blank" rel="noopener">카카오맵</a> <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%EC%B4%8C%EB%A1%9C%20280" target="_blank" rel="noopener">네이버 지도</a></p><p class="acad"><img src="logo.png" alt="" style="height:18px;width:auto"><b>압구정파인만 성동고등관</b> 서울 성동구 왕십리로 296 4~5층 <a href="https://map.kakao.com/link/map/%EC%95%95%EA%B5%AC%EC%A0%95%ED%8C%8C%EC%9D%B8%EB%A7%8C%20%EC%84%B1%EB%8F%99%EA%B3%A0%EB%93%B1%EA%B4%80,37.560645,127.036218" target="_blank" rel="noopener">카카오맵</a> <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%20296" target="_blank" rel="noopener">네이버 지도</a></p></div>
+<h2 class="sec" id="routes">호차별 노선</h2><div class="chips" id="chips"></div><div class="areas" id="areas"></div>
+<style>.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px 14px;margin:4px 0 22px;padding:12px 16px;background:#f9f3f5;border-radius:12px}
+.areas .ar{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.5;color:#374151}
+.areas .ar b{flex:none;color:#fff;border-radius:6px;padding:0 8px;font-size:13px}
+.areas.one{grid-template-columns:1fr}</style>
+<p class="note" id="cnt"></p>
+<div id="list"><p class="empty">정류장 정보를 불러오는 중이에요…</p></div>
+<p class="note">시간은 학원 셔틀 운행 기준이며 교통 상황에 따라 몇 분 달라질 수 있어요. 문의: 압구정 파인만학원</p>
+</div></main>
+<dialog id="dlg"><button id="x" aria-label="닫기">×</button><img id="dimg" alt=""><p id="dcap"></p></dialog>
+<script>
+{
+const COLORS={"1":"#d6336c","2":"#1c7ed6","3":"#2b8a3e","4":"#7048e8","5":"#e8590c","6":"#0c8599","8":"#c2255c","9":"#5f3dc4","11":"#b08900","13":"#495057"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let DATA=[],sel="all",q="",HOME=null,NEAR=new Set();
+const norm=s=>String(s||"").replace(/\s/g,"").toLowerCase();
+function match(s){if(!q)return true;const k=norm(q);return [s.name,s.addr,s.dong,s.gu,(s.gu||"")+(s.dong||"")].some(v=>norm(v).includes(k))}
+function renderChips(){
+  const all=[{car:"all"}].concat(DATA);
+  {const A={"1":"압구정 구현대·금강쇼핑 → 뚝섬역 → 성수(이마트)·서울숲역","2":"반포(반원상가·반포3동) → 잠원(잠원성당·연합상가·강변·미성)","3":"잠원(경원중·동아·메이플자이·롯데캐슬) → 신사(신사쇼핑·미성·신현대)","4":"5:20 등원만 · 월금 신사·신현대 / 화목 잠원 강변·던킨","5":"신당(하이베르·신당현대) → 금호(극동풍림·벽산) → 행당(한진·행당역·무학여고·푸르지오) → 왕십리(센트라스·뉴타운)","6":"신남산타운·약수(81번 종점) → 옥수(파크힐스·리버젠·극동·삼성·중앙하이츠·옥수역)","8":"청담(하나·국민은행·청담중·씨티·청담자이) → 압구정 한양아파트","9":"금호(대우·금남시장) → 서울숲 푸르지오 → 응봉(현대·응봉초·대림·리버그린) → 서울숲(리버뷰자이·더샵)","11":"신당(신당현대·청구E편한세상·삼성) → 금호(신금호파크자이·파크힐스·금호자이·벽산) → 옥수·남산타운"};
+   const cs=all.filter(c=>c.car!=="all"&&A[c.car]&&(sel==="all"||sel===c.car));const el=$("areas");if(el){el.className="areas"+(cs.length===1?" one":"");el.innerHTML=cs.map(c=>`<div class="ar"><b style="background:${COLORS[c.car]||"#495057"}">${esc(c.car)}호차</b><span>${esc(A[c.car])}</span></div>`).join("");el.hidden=!cs.length}}
+  $("chips").innerHTML=all.map(c=>`<button class="chip" data-car="${esc(c.car)}" aria-pressed="${sel===c.car}">${c.car==="all"?"전체":esc(c.car)+"호차"}</button>`).join("");
+}
+function renderList(){
+  let html="",n=0;
+  for(const c of DATA){
+    if(sel!=="all"&&sel!==c.car)continue;
+    const stops=c.stops.map((s,i)=>({s,i})).filter(o=>match(o.s));
+    if(!stops.length)continue;
+    n+=stops.length;
+    html+=`<section class="car" id="car-${esc(c.car)}" style="--c:${COLORS[c.car]||"#8e1b2c"}"><h2><b>${esc(c.car)}호차</b>정류장 ${c.stops.length}곳</h2><p class="sub">번호는 정류장 순서예요. 사진을 누르면 크게 보여요.</p><ol class="route">`+
+    stops.map(({s,i})=>{
+      const ph=s.img?`<button class="ph" data-img="${esc(s.img)}" data-cap="${esc(c.car+"호차 · "+s.name)}"><img loading="lazy" src="${esc(s.img)}" alt="${esc(s.name)} 정류장 사진"></button>`:`<div class="ph none">사진 준비 중</div>`;
+      const ts=(s.times||[]).map(t=>`<span class="t ${t.kind==="하원"?"out":""}">${esc(t.kind)} ${esc(t.slot)} · ${t.kind==="하원"?"하원시간":"탑승시간"} <b>${esc(t.at)}</b>${t.car!==c.car?`<span class="rn">(${esc(t.car)}호 운행)</span>`:""}</span>`).join("")||`<span class="t">현재 운행 시간 없음</span>`;
+      return `<li class="stop" id="s-${esc(c.car)}-${i}" data-n="${i+1}">${ph}<div class="info"><h3>${esc(s.name)}${s.onlyIn?'<span class="tag">등원만</span>':""}</h3><p class="addr">${esc(s.addr||"주소 준비 중")}${s.dong?` · ${esc(s.gu||"")} ${esc(s.dong)}`:""}</p><div class="times">${ts}</div>${s.lat?`<div class="maplinks"><a href="https://map.kakao.com/link/map/${encodeURIComponent(s.name)},${s.lat},${s.lon}" target="_blank" rel="noopener">카카오맵으로 보기</a><a href="https://map.naver.com/p/search/${encodeURIComponent(s.addr||s.name)}" target="_blank" rel="noopener">네이버 지도로 보기</a></div>`:""}${applyBtns({stops:[{car:c.car,s}]})}</div></li>`}).join("")+`</ol></section>`;
+  }
+  $("list").innerHTML=html||`<p class="empty">“${esc(q)}”에 맞는 정류장이 없어요. 아파트 이름이나 도로명을 짧게 입력해 보세요.</p>`;
+  $("cnt").textContent=q?`검색 결과 ${n}곳`:"";
+}
+const ACAD={name:"파인만 중등관",addr:"서울 강남구 언주로167길 37 용문빌딩",lat:37.526462,lon:127.030065,ox:34,oy:34};
+const ACADS=[ACAD,{name:"파인만 영재고센터",addr:"서울 서초구 반포대로 304 4층 401호",lat:37.506135,lon:127.001,lp:"l"},{name:"반포파인만",addr:"서울 서초구 서초중앙로31길 14-13 2층",lat:37.500695,lon:127.010431,lp:"r"},{name:"압구정파인만 이촌특별관",addr:"서울 용산구 이촌로 280 4층 1호",lat:37.51844,lon:126.97786},{name:"압구정파인만 성동고등관",addr:"서울 성동구 왕십리로 296 4~5층",lat:37.560645,lon:127.036218,lp:"l"}];
+const svg=$("map");
+let BASE=null,view=null;
+const KX=Math.cos(37.53*Math.PI/180);
+function fitView(){const pts=[];DATA.forEach(c=>{if(sel!=="all"&&sel!==c.car)return;c.stops.forEach(s=>{if(s.lat)pts.push(s)})});if(pts.length){if(sel==="all")pts.push(...ACADS);else pts.push(ACAD,{lat:ACAD.lat-0.006,lon:ACAD.lon+0.004})}
+  if(!pts.length)return null;const lo=pts.map(p=>p.lon),la=pts.map(p=>p.lat);
+  return{cx:(Math.min(...lo)+Math.max(...lo))/2,cy:(Math.min(...la)+Math.max(...la))/2,w:Math.max((Math.max(...lo)-Math.min(...lo))*KX,(Math.max(...la)-Math.min(...la)),0.006)*1.18}}
+function proj(){const W=svg.clientWidth,H=svg.clientHeight;const k=Math.min(W,H)/view.w;
+  return{W,H,k,X:v=>W/2+(v-view.cx)*KX*k,Y:v=>H/2-(v-view.cy)*k}}
+function drawMap(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!DATA.length)return;
+  if(!view)view=fitView();if(!view)return;
+  const P=proj(),X=P.X,Y=P.Y;
+  const AP=ACADS.map(A=>{const px=X(A.lon),py=Y(A.lat),cx=px+(A.ox||0),cy=py+(A.oy||0),lw=A.name.length*13;
+    const lbx=A.lp==="l"?[cx-28-lw,cy-9,cx-28,cy+8]:A.lp==="r"?[cx+28,cy-9,cx+28+lw,cy+8]:[cx-lw/2,cy+20,cx+lw/2,cy+37];
+    return{A,px,py,cx,cy,box:[cx-25,cy-18,cx+25,cy+18],lbx}});
+  const OBS=AP.flatMap(a=>[a.box,a.lbx,[a.px-5,a.py-5,a.px+5,a.py+5]]);
+  DATA.forEach(c=>{if(sel!=="all"&&sel!==c.car)return;c.stops.forEach(x=>{if(x.lat){const sx=X(x.lon),sy=Y(x.lat);OBS.push([sx-8,sy-8,sx+8,sy+8])}})});
+  const path=rs=>rs.map(r=>"M"+r.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("L")+"Z").join("");
+  let g="";
+  if(BASE){
+    g+=`<g fill="var(--land)" stroke="var(--dline)" stroke-width="1">${BASE.dong.map(d=>`<path d="${path(d.r)}"/>`).join("")}</g>`;
+    g+=`<g fill="none" stroke="var(--gline)" stroke-width="1.6">${BASE.gu.map(d=>`<path d="${path(d.r)}"/>`).join("")}</g>`;
+    (BASE.river||[]).forEach(rv=>{g+=`<polyline points="${rv.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--water)" stroke-width="${(0.005*P.k).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`});
+    const inV=(x,y)=>x>20&&y>14&&x<W-20&&y<H-8;
+    if(view.w<0.035)g+=`<g font-size="11" fill="var(--lbl)" text-anchor="middle" style="pointer-events:none">${BASE.dong.map(d=>{const x=X(d.l[0]),y=Y(d.l[1]);return inV(x,y)?`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(d.n)}</text>`:""}).join("")}</g>`;
+    else g+=`<g font-size="14" font-weight="800" fill="var(--lbl)" text-anchor="middle" style="pointer-events:none">${BASE.gu.map(d=>{const x=X(d.l[0]),y=Y(d.l[1]);return inV(x,y)?`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(d.n)}</text>`:""}).join("")}</g>`;
+    if(BASE.sub){const SB=BASE.sub,P2={};SB.st.forEach(t=>P2[t[0]]=t);
+      if(!SB.near){const all=[];DATA.forEach(c=>c.stops.forEach(x=>{if(x.lat)all.push(x)}));SB.near=new Set(SB.st.filter(t=>all.some(x=>Math.abs(x.lat-t[2])<0.007&&Math.abs(x.lon-t[1])<0.009)).map(t=>t[0]))}
+      const boxes=[];let lb="",mk="";
+      SB.st.forEach(t=>{const x=X(t[1]),y=Y(t[2]);if(x<-10||y<-10||x>W+10||y>H+10)return;
+        mk+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${view.w>0.06?3:4.5}" fill="#fff" stroke="#555" stroke-width="1.4"/>`;
+        if(view.w>0.06&&!SB.near.has(t[0]))return;
+        const txt=t[0]+"역",w=txt.length*11+4;
+        const cand=[[x+7,y-7,"start",x+7,y+4],[x-w/2,y+6,"middle",x,y+17],[x-7-w,y-7,"end",x-7,y+4],[x-w/2,y-20,"middle",x,y-9]];
+        const hitB=b=>[...boxes,...OBS].some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));
+        for(const[c0,c1,an,tx,ty] of cand){const bx=[c0,c1,c0+w,c1+13];if(hitB(bx))continue;boxes.push(bx);
+          lb+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}">${esc(txt)}</text>`;break}});
+      g+=`<g style="pointer-events:none">${mk}</g><g font-size="11" font-weight="700" fill="light-dark(#333,#ddd)" stroke="var(--land)" stroke-width="3" paint-order="stroke" style="pointer-events:none">${lb}</g>`}
+    const hx=X(BASE.rl[0]),hy=Y(BASE.rl[1])+5;g+=`<text x="${hx}" y="${hy}" font-size="15" font-weight="800" fill="light-dark(#6aa4c4,#4d7f99)" text-anchor="middle" style="pointer-events:none">한강</text>`;
+  }
+  for(const c of DATA){
+    if(sel!=="all"&&sel!==c.car)continue;
+    const ps=c.stops.filter(s=>s.lat);
+    if(ps.length>1)g+=`<polyline points="${ps.map(s=>X(s.lon).toFixed(1)+","+Y(s.lat).toFixed(1)).join(" ")}" fill="none" stroke="${COLORS[c.car]}" stroke-width="4" stroke-opacity=".75" stroke-linejoin="round"/>`;
+    if(sel!=="all"&&ps.length){const l=ps[ps.length-1];g+=`<line x1="${X(l.lon).toFixed(1)}" y1="${Y(l.lat).toFixed(1)}" x2="${X(ACAD.lon).toFixed(1)}" y2="${Y(ACAD.lat).toFixed(1)}" stroke="${COLORS[c.car]}" stroke-width="3" stroke-opacity=".75" stroke-dasharray="7 6" stroke-linecap="round"/>`}
+  }
+  if(HOME){const hx=X(HOME.lon),hy=Y(HOME.lat);g+=`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(P.k/111.0).toFixed(1)}" fill="#8e1b2c" fill-opacity=".07" stroke="#8e1b2c" stroke-width="2" stroke-dasharray="6 5" style="pointer-events:none"/>`}
+  DATA.forEach(c=>c.stops.forEach((s,i)=>{
+    if(!s.lat||(sel!=="all"&&sel!==c.car))return;
+    const hit=NEAR.has(s);
+    g+=`<circle cx="${X(s.lon).toFixed(1)}" cy="${Y(s.lat).toFixed(1)}" r="${hit?10:7}" fill="${COLORS[c.car]}" stroke="${hit?"#ffc21a":"#fff"}" stroke-width="${hit?4:2}" data-go="s-${esc(c.car)}-${i}" style="cursor:pointer"><title>${esc(c.car+"호차 · "+s.name)}</title></circle>`}));
+  AP.forEach(({A,px,py,cx,cy})=>{if(cx<-40||cy<-40||cx>W+40||cy>H+40)return;
+   const x=cx,y=cy;
+   g+=`<g style="pointer-events:none">${A.ox||A.oy?`<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#8e1b2c" stroke-width="2"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#8e1b2c" stroke="#fff" stroke-width="1.5"/>`:""}<rect x="${(x-24).toFixed(1)}" y="${(y-17).toFixed(1)}" width="48" height="34" rx="8" fill="#fff" stroke="#8e1b2c" stroke-width="1.5"/><image href="logo.png" x="${(x-20.5).toFixed(1)}" y="${(y-14).toFixed(1)}" width="41" height="28"/><text x="${(A.lp==="l"?x-28:A.lp==="r"?x+28:x).toFixed(1)}" y="${(A.lp?y+5:y+32).toFixed(1)}" text-anchor="${A.lp==="l"?"end":A.lp==="r"?"start":"middle"}" font-size="13" font-weight="800" fill="#8e1b2c" stroke="var(--land)" stroke-width="4" paint-order="stroke">${esc(A.name)}</text></g>`});
+  if(HOME){const hx=X(HOME.lon),hy=Y(HOME.lat);g+=`<g style="pointer-events:none"><path d="M${hx} ${hy-16}l4.7 9.5 10.5 1.5-7.6 7.4 1.8 10.4-9.4-4.9-9.4 4.9 1.8-10.4-7.6-7.4 10.5-1.5z" fill="#ffc21a" stroke="#1d1416" stroke-width="1.5"/><text x="${hx}" y="${hy+26}" text-anchor="middle" font-size="12" font-weight="800" fill="#1d1416" stroke="#fff" stroke-width="4" paint-order="stroke">찾은 위치</text></g>`}
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(drawMap);ro.observe(svg);
+const zoomBy=f=>{if(!view)return;view.w=Math.min(0.12,Math.max(0.0015,view.w*f));drawMap()};
+$("zin").addEventListener("click",()=>zoomBy(0.7));
+$("zout").addEventListener("click",()=>zoomBy(1/0.7));
+$("zfit").addEventListener("click",()=>{view=fitView();drawMap()});
+svg.addEventListener("wheel",e=>{e.preventDefault();zoomBy(e.deltaY>0?1.15:0.87)},{passive:false});
+const ptrs=new Map();let moved=0,pinch=0;
+svg.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")e.preventDefault();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+svg.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p||!view)return;
+  if(ptrs.size===2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&d){view.w=Math.min(0.12,Math.max(0.0015,view.w*pinch/d));pinch=d;moved=9;drawMap()}return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)<2)return;moved+=Math.abs(dx)+Math.abs(dy);
+  if(moved>4){try{svg.setPointerCapture(e.pointerId)}catch(_){}svg.classList.add("drag")}
+  const k=proj().k;view.cx-=dx/(KX*k);view.cy+=dy/k;p.x=e.clientX;p.y=e.clientY;drawMap()});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;svg.classList.remove("drag")};
+svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+fetch("base.json").then(r=>r.json()).then(b=>{BASE=b;if(DATA.length)buildIndex();drawMap()}).catch(()=>{});
+
+/* ---------- 주소로 위치 찾기 (인터넷 없이 정류장·동·역 자료로 짐작) ---------- */
+const GURE=/^(강남|서초|성동|중|용산|송파|광진|동작|마포|종로|강동|영등포|동대문|성북|강북|도봉|노원|중랑|은평|서대문|양천|강서|구로|금천|관악)구/;
+let PLACES=[],ROADS={},SUBS=[];
+const dkm=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t,h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const ROADRE=/([가-힣]+[0-9]*(?:대로|로|길)(?:[0-9]+(?:번)?길)?)([0-9]+)?(?:-[0-9]+)?/;
+function cleanQ(t){return String(t||"").replace(/서울(특별)?시?/g,"").replace(/(대로|로|길)\s*([0-9]+)\s*(번)?\s*길/g,"$1$2길").replace(/(대로|로|길)\s+([0-9])/g,"$1$2").replace(/\s+/g,"")}
+function roadOf(addr){const a=cleanQ(addr).replace(GURE,"");const m=a.match(ROADRE);if(!m)return null;return{road:m[1].replace("번길","길"),n:m[2]?+m[2]:null}}
+function buildIndex(){
+  const map=new Map();PLACES=[];ROADS={};
+  DATA.forEach(c=>c.stops.forEach((s,i)=>{if(!s.lat)return;
+    const key=norm(s.name).replace(/\(.*?\)/g,"");
+    let p=PLACES.find(o=>(o.key===key&&dkm(o,s)<0.15)||dkm(o,s)<0.025);
+    if(!p){p={key,name:s.name,lat:s.lat,lon:s.lon,addr:s.addr,img:s.img,dong:s.dong,gu:s.gu,onlyIn:s.onlyIn,stops:[],times:[]};PLACES.push(p)}
+    if(!p.img&&s.img)p.img=s.img;if(!p.addr&&s.addr)p.addr=s.addr;
+    p.stops.push({s,car:c.car,id:`s-${c.car}-${i}`});
+    (s.times||[]).forEach(t=>{if(!p.times.some(u=>u.route===t.route&&u.at===t.at))p.times.push(t)});
+    const r=roadOf(s.addr);if(r&&r.n!=null){(ROADS[r.road]=ROADS[r.road]||[]);if(!ROADS[r.road].some(o=>o.n===r.n))ROADS[r.road].push({n:r.n,lat:s.lat,lon:s.lon})}
+  }));
+  Object.values(ROADS).forEach(a=>a.sort((x,y)=>x.n-y.n));
+  SUBS=BASE&&BASE.sub?BASE.sub.st.map(t=>({name:t[0],lon:t[1],lat:t[2]})):[];
+}
+function onRoad(road,n){
+  const a=ROADS[road];if(!a||!a.length)return null;
+  if(n==null||a.length===1){const p=n==null?a[Math.floor(a.length/2)]:a[0];return{lat:p.lat,lon:p.lon,approx:n==null||Math.abs(n-p.n)>30}}
+  let i=a.findIndex(o=>o.n>=n);
+  if(i===0||i===-1){const end=i===0?a[0]:a[a.length-1],nb=i===0?a[1]:a[a.length-2],gap=Math.abs(n-end.n);
+    if(gap<=60&&end.n!==nb.n){const f=(n-end.n)/(end.n-nb.n);return{lat:end.lat+(end.lat-nb.lat)*f,lon:end.lon+(end.lon-nb.lon)*f,approx:gap>20}}
+    return{lat:end.lat,lon:end.lon,approx:true}}
+  const p=a[i-1],q2=a[i],f=q2.n===p.n?0:(n-p.n)/(q2.n-p.n);return{lat:p.lat+(q2.lat-p.lat)*f,lon:p.lon+(q2.lon-p.lon)*f,approx:false}
+}
+function geocode(raw){
+  const t=cleanQ(raw);if(t.length<2)return null;
+  const m=t.replace(GURE,"").match(ROADRE);
+  if(m){const road=m[1].replace("번길","길"),n=m[2]?+m[2]:null;
+    let r=onRoad(road,n);if(r)return{...r,how:`정류장 주소 중 「${road}」에 있는 곳으로 위치를 짐작했어요.`};
+    const br=road.match(/^(.+?(?:대로|로))([0-9]+)길$/);
+    if(br){r=onRoad(br[1],+br[2]);if(r)return{...r,approx:true,how:`「${br[1]}」 쪽 정류장으로 대략적인 위치를 짐작했어요.`}}
+  }
+  const k=norm(raw).replace(/서울(특별)?시?/g,"");
+  if(BASE&&/동$/.test(k)){const d=BASE.dong.find(o=>o.n===k.replace(GURE,""));if(d)return{lat:d.l[1],lon:d.l[0],approx:true,how:`${d.n} 한가운데를 기준으로 찾았어요. 집이 동 끝 쪽이면 지도에서 집 위치를 눌러 주세요.`}}
+  const base=k.replace(/(아파트|apt|입구|정문|후문)$/,"");
+  if(base.length>=2){let best=null;PLACES.forEach(p=>{const nm=norm(p.name);if(nm.includes(base)){const sc=nm.length;if(!best||sc<best.sc)best={p,sc}}});
+    if(best)return{lat:best.p.lat,lon:best.p.lon,approx:false,how:`「${best.p.name}」 정류장 위치를 기준으로 찾았어요.`}}
+  const st=k.replace(/역$/,"").replace(/[0-9]+번출구$/,"");const sb=SUBS.find(o=>o.name===st);
+  if(sb)return{lat:sb.lat,lon:sb.lon,approx:false,how:`${sb.name}역 위치를 기준으로 찾았어요.`};
+  if(BASE){const dk=k.replace(GURE,"")||k;const ds=dk.replace(/동$/,"");
+    const d=BASE.dong.find(o=>o.n===dk||o.n===dk+"동")||(ds.length>=2?BASE.dong.find(o=>o.n.replace(/[0-9·]+가?[0-9]*동$|[0-9]*동$/,"")===ds):null);
+    if(d)return{lat:d.l[1],lon:d.l[0],approx:true,how:`${d.n} 한가운데를 기준으로 찾았어요. 집이 동 끝 쪽이면 지도에서 집 위치를 눌러 주세요.`}}
+  if(base.length>=2){const p=PLACES.find(o=>norm(o.addr).includes(base));if(p)return{lat:p.lat,lon:p.lon,approx:true,how:`주소에 「${raw.trim()}」가 들어간 정류장을 기준으로 찾았어요.`}}
+  return null;
+}
+function doSearch(raw){
+  const v=String(raw||"").trim();if(!v)return;
+  if(!PLACES.length)buildIndex();
+  const g=geocode(v);
+  if(!g){HOME=null;NEAR=new Set();$("near").hidden=false;$("nh").innerHTML=`「${esc(v)}」 위치를 찾지 못했어요`;
+    $("nst").innerHTML=`이 안내 페이지는 정류장 주소·동 이름·지하철역 자료로 위치를 짐작해요. 아파트 이름, 동 이름(예: 잠원동), 가까운 지하철역(예: 신사역)으로 다시 찾아보시거나 <button type="button" data-tomap>지도에서 집 위치를 직접 눌러</button> 주세요.`;
+    $("nlist").innerHTML="";drawMap();$("near").scrollIntoView({behavior:"smooth",block:"start"});return}
+  setHome({...g,label:v});
+}
+function setHome(h){
+  if(!PLACES.length)buildIndex();
+  HOME=h;sel="all";view={cx:h.lon,cy:h.lat,w:0.024};
+  const list=PLACES.map(p=>({p,d:dkm(h,p)})).sort((a,b)=>a.d-b.d);
+  const near=list.filter(o=>o.d<=1);
+  NEAR=new Set(near.flatMap(o=>o.p.stops.map(x=>x.s)));
+  $("near").hidden=false;
+  $("nh").innerHTML=`<em>${esc(h.label)}</em> 기준 1km 안의 정류장 ${near.length}곳`;
+  $("nst").innerHTML=`${esc(h.how)} 지도의 노란 별이 찾은 위치예요. ${h.map?"":"실제 위치와 다르면 "}<button type="button" data-tomap>${h.map?"지도에서 다시 고르기":"지도에서 집 위치를 눌러 고쳐 주세요"}</button>`;
+  let html=h.approx?`<p class="warn">입력한 주소와 똑같은 곳의 자료가 없어서 <b>대략적인 위치</b>로 찾았어요. 거리는 몇백 m 다를 수 있어요.</p>`:"";
+  html+=near.map(o=>card(o.p,o.d)).join("");
+  if(!near.length){html+=`<p class="far">1km 안에는 정류장이 없어요. 가장 가까운 정류장 3곳이에요.</p>`+list.slice(0,3).map(o=>card(o.p,o.d)).join("")}
+  $("nlist").innerHTML=html;
+  renderAll();$("near").scrollIntoView({behavior:"smooth",block:"start"});
+}
+const isSub=t=>/^\d+-\d+호/.test(t.route||"");
+const tkey=t=>{const m=String(t.slot||"").match(/(\d+):(\d+)/),min=m?(+m[1])*60+(+m[2]):999,wed=/\(수\)/.test(t.route)?1:0,out=t.kind==="하원"?1:0;
+  return isSub(t)?40000+out*2000+wed*1000+min:(out*2+wed)*10000+min};
+const DOT=t=>isSub(t)?"#868e96":t.kind==="하원"?"#e8590c":"#1c7ed6";
+/* 셔틀 등록 신청 페이지(구글 Apps Script) 주소. 비어 있으면 신청 버튼을 숨겨요 */
+const APPLY_URL="https://script.google.com/macros/s/AKfycbxExZ5jBByMsnVDJUH_CmMFVSIFyzHIubfmvUcl_64urNuuKm-9r0x9VQkiTFhz1Op6Hg/exec";
+const applyBtns=p=>APPLY_URL?`<div class="apbtns">${[...new Map(p.stops.map(o=>[o.car+"|"+o.s.name,o])).values()].map((o,i,a)=>`<a class="apbtn" href="${esc(APPLY_URL)}?stop=${encodeURIComponent(o.s.name)}&car=${encodeURIComponent(o.car)}" target="_blank" rel="noopener">이 정류장으로 셔틀 등록 신청하기${a.length>1?` (${esc(o.car)}호)`:""}</a>`).join("")}</div>`:"";
+function card(p,d){
+  const m=d<1?`약 ${Math.round(d*1000/10)*10}m`:`약 ${d.toFixed(1)}km`;
+  const ts=[...p.times].sort((a,b)=>tkey(a)-tkey(b)||a.route.localeCompare(b.route,"ko",{numeric:true})).map(t=>`<span class="t ${t.kind==="하원"?"out":""}"><i style="background:${DOT(t)}"></i>${esc(t.route.replace("_"," "))} · <b>${esc(t.at)}</b></span>`).join("")||`<span class="t">현재 운행 시간 없음</span>`;
+  const ph=p.img?`<button class="ph" data-img="${esc(p.img)}" data-cap="${esc(p.name)}"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)} 정류장 사진"></button>`:`<div class="ph none">사진 준비 중</div>`;
+  return `<article class="ncard">${ph}<div class="info"><span class="dist">직선거리 ${m}</span><h3>${esc(p.name)}${p.onlyIn?'<span class="tag">등원만</span>':""}</h3><p class="addr">${esc(p.addr||"주소 준비 중")}</p><div class="times">${ts}</div><div class="maplinks"><a href="https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lon}" target="_blank" rel="noopener">카카오맵으로 위치 보기</a><a href="https://map.naver.com/p/search/${encodeURIComponent(p.addr||p.name)}" target="_blank" rel="noopener">네이버 지도</a></div>${applyBtns(p)}</div></article>`;
+}
+$("nlist").addEventListener("click",e=>{const b=e.target.closest(".ph[data-img]");if(!b)return;$("dimg").src=b.dataset.img;$("dimg").alt=b.dataset.cap;$("dcap").textContent=b.dataset.cap;try{$("dlg").showModal()}catch(_){}});
+function renderAll(){renderChips();renderList();drawMap()}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.car;view=null;renderAll()});
+$("f").addEventListener("submit",e=>{e.preventDefault();$("q").blur();doSearch($("q").value)});
+$("gomap").addEventListener("click",()=>$("maph").scrollIntoView({behavior:"smooth"}));
+$("goroutes").addEventListener("click",()=>$("routes").scrollIntoView({behavior:"smooth"}));
+$("near").addEventListener("click",e=>{if(e.target.closest("[data-tomap]"))$("maph").scrollIntoView({behavior:"smooth"})});
+svg.addEventListener("click",e=>{if(moved>4)return;const c=e.target.closest("circle[data-go]");
+  if(!c){if(!view)return;const r=svg.getBoundingClientRect(),P=proj();const lon=view.cx+(e.clientX-r.left-P.W/2)/(KX*P.k),lat=view.cy-(e.clientY-r.top-P.H/2)/P.k;
+    setHome({lat,lon,label:"지도에서 고른 위치",how:"지도를 누른 자리를 기준으로 찾았어요.",approx:false,map:true});return}let el=$(c.dataset.go);if(!el){sel="all";q="";$("q").value="";view=null;renderAll();el=$(c.dataset.go)}if(el){document.querySelectorAll(".stop.hit").forEach(x=>x.classList.remove("hit"));el.classList.add("hit");el.scrollIntoView({behavior:"smooth",block:"center"})}});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".ph[data-img]");if(!b)return;$("dimg").src=b.dataset.img;$("dimg").alt=b.dataset.cap;$("dcap").textContent=b.dataset.cap;try{$("dlg").showModal()}catch(_){}});
+$("x").addEventListener("click",()=>$("dlg").close());
+$("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("dlg").close()});
+fetch("stops.json").then(r=>r.json()).then(d=>{DATA=d;$("lg").innerHTML=DATA.map(c=>`<span><i style="background:${COLORS[c.car]}"></i>${esc(c.car)}호차</span>`).join("");buildIndex();renderAll()}).catch(()=>{$("list").innerHTML='<p class="empty">정류장 정보를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'});
+}
+</script>
+</body>
+</html>
+</body></html>
+</body></html>
+</body></html>

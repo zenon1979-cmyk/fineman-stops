@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/(stops|base).json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/photos/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}
