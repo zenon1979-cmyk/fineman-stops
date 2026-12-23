@@ -341,7 +341,8 @@ svg.addEventListener("click",e=>{if(moved>4)return;const c=e.target.closest("cir
 $("list").addEventListener("click",e=>{const b=e.target.closest(".ph[data-img]");if(!b)return;$("dimg").src=b.dataset.img;$("dimg").alt=b.dataset.cap;$("dcap").textContent=b.dataset.cap;try{$("dlg").showModal()}catch(_){}});
 $("x").addEventListener("click",()=>$("dlg").close());
 $("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("dlg").close()});
-fetch("stops.json").then(r=>r.json()).then(d=>{DATA=d;$("lg").innerHTML=DATA.map(c=>`<span><i style="background:${COLORS[c.car]}"></i>${esc(c.car)}호차</span>`).join("");buildIndex();renderAll()}).catch(()=>{$("list").innerHTML='<p class="empty">정류장 정보를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'});
+/* 정류장 자료: 셔틀 관리(파인만 사무실)에서 「정류장 안내 반영」을 누르면 바로 바뀌는 자료를 먼저 읽고, 안 되면 이 폴더의 stops.json */
+fetch("https://fineman-office.vercel.app/api/stops",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Array.isArray(d)||!d.length)throw 0;return d}).catch(()=>fetch("stops.json").then(r=>r.json())).then(d=>{DATA=d;$("lg").innerHTML=DATA.map(c=>`<span><i style="background:${COLORS[c.car]}"></i>${esc(c.car)}호차</span>`).join("");buildIndex();renderAll()}).catch(()=>{$("list").innerHTML='<p class="empty">정류장 정보를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'});
 }
 </script>
 </body>
